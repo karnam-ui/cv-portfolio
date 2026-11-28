@@ -149,7 +149,7 @@ Integrated cleanly below the 3 core CV projects so recruiters get full context i
 - **Education:** VNRVJIET, Hyderabad — B.Tech CSE (AI & ML), 2024–2028, CGPA `8.9 / 10`; Coursework & Coursera Stanford ML/DL Specializations.
 - **Additional Engineering Projects (Compact Cards):**
   - `SpeakFlow: AI Conversational English Coach` (`github.com/karnam-ui/speakflow`) — Local FastAPI + WebSockets + React voice-coaching pipeline (`Silero VAD`, `Faster-Whisper`, `Ollama`, `Piper TTS`) + PyTest suite.
-  - `RAGSS: Research Paper Evidence Retrieval` (`github.com/karnam-ui/ragss-research-rag`) — Hybrid retrieval (`BM25` + dense + RRF + cross-encoder reranking + parent-page expansion); 12-query sanity set: Recall@1 `0.889`, Recall@3/5 `1.00`; 34 offline regression tests.
+  - `RPAgent: AI Research Discovery & Intelligence Platform` (`https://rpagent-iota.vercel.app`, `github.com/karnam-ui/RPAgent`) — Serverless 5-source academic search, SSE PDF/XML enrichment (`PyMuPDF`, `pdfplumber`, 90s PostgreSQL leases, SHA-256 cached 768-dim embeddings), and Hybrid `RRF (k=60)` + SQL metric comparability RAG on `FastAPI`, `React 19`, `Neon pgvector HNSW`, and `Gemini` (`0` fabricated citations, `100%` abstention accuracy on grounding evals; `2.002 ms` ranking for 50 papers; `33/33` backend tests, `mypy --strict` across 69 files, `7/7` `vitest`, Playwright E2E).
 - **Technical Skills:** Languages, Deep Learning & CV, GenAI & Retrieval, Tools.
 - **Achievements:** First Place, HackIndia TechSurge 2026; Winner, Build & Break '25; 500+ DSA problems (LeetCode max rating 1711).
 

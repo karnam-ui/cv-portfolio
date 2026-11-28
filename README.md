@@ -87,7 +87,7 @@ Live site: **[https://karnam-ui.github.io/cv-portfolio/](https://karnam-ui.githu
 ## Other Selected Engineering Work
 
 * **SpeakFlow — AI Conversational English Coach:** [`github.com/karnam-ui/speakflow`](https://github.com/karnam-ui/speakflow)
-* **RAGSS — Research Paper Evidence Retrieval:** [`github.com/karnam-ui/ragss-research-rag`](https://github.com/karnam-ui/ragss-research-rag) (`Recall@1 0.889`, `Recall@3/5 1.00` on a 12-query sanity set; 34 offline regression tests)
+* **RPAgent — AI Research Discovery & Intelligence Platform:** [`rpagent-iota.vercel.app`](https://rpagent-iota.vercel.app) · [`github.com/karnam-ui/RPAgent`](https://github.com/karnam-ui/RPAgent) (5-source academic search, SSE PDF/XML enrichment with SHA-256 cached 768-dim `pgvector` HNSW chunks, Hybrid `RRF (k=60)` + SQL metric comparability RAG; `0` fabricated citations & `100%` abstention accuracy on grounding evals, `2.002 ms` ranking for 50 papers, `33/33` backend tests, `mypy --strict` across 69 files)
 
 ## Contact
 

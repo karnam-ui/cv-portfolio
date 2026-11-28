@@ -309,9 +309,10 @@
                 <span class="muted small">Local voice-coaching pipeline (Silero VAD, Faster-Whisper, Ollama, Piper TTS) over FastAPI + WebSockets with React dashboard, two-stage LLM evaluation, and deterministic PyTest suite.</span>
               </li>
               <li>
-                <strong>RAGSS: Research Paper Evidence Retrieval</strong> —
-                <a href="https://github.com/karnam-ui/ragss-research-rag" target="_blank" rel="noopener noreferrer">github.com/karnam-ui/ragss-research-rag</a><br>
-                <span class="muted small">Hybrid BM25 + dense retrieval, RRF, cross-encoder reranking, parent-page expansion, and out-of-corpus abstention. 12-query sanity set: Recall@1 0.889, Recall@3/5 1.00; 34 offline regression tests.</span>
+                <strong>RPAgent: AI Research Discovery &amp; Intelligence Platform</strong> —
+                <a href="https://rpagent-iota.vercel.app" target="_blank" rel="noopener noreferrer">rpagent-iota.vercel.app</a> ·
+                <a href="https://github.com/karnam-ui/RPAgent" target="_blank" rel="noopener noreferrer">github.com/karnam-ui/RPAgent</a><br>
+                <span class="muted small">Serverless 5-source academic search, SSE PDF/XML enrichment (PyMuPDF, pdfplumber, 90s PostgreSQL leases, SHA-256 cached 768-dim embeddings), and Hybrid RRF (k=60) + SQL metric comparability RAG on FastAPI, React 19, Neon pgvector HNSW, and Gemini (gemini-3.5-flash-lite, gemini-embedding-001). Grounding eval: 0 fabricated citations, 100% abstention accuracy; 2.002 ms ranking for 50 papers; 33/33 backend tests, mypy --strict (69 files), 7/7 vitest, Playwright E2E.</span>
               </li>
             </ul>
           </div>

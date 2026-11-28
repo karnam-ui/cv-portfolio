@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Driver Assistance System — Edge Device — Suhaas Karnam</title>
+  <meta name="description" content="Case study: High-level overview of vision model development for a real-time road-perception pipeline (YOLO11n, ByteTrack, SegFormer-B0, pinhole geometry).">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("cv-portfolio-theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">Suhaas Karnam</a>
+      <div class="nav-controls">
+        <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#resume">Resume</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-pressed="false">Dark mode</button>
+        <button type="button" id="nav-toggle" class="btn-icon nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html#projects">Projects</a>
+      <span aria-hidden="true">/</span>
+      <span>ADAS — Edge Device</span>
+    </nav>
+
+    <p class="eyebrow">Project 02 · Quantum Oxigeno GenAI Pvt. Ltd. (Jun 2026 – Aug 2026)</p>
+    <h1>Advanced Driver Assistance System — Edge Device</h1>
+    <p class="lead">
+      High-level overview of a modular road-perception vision pipeline combining multi-vehicle detection, persistent tracking, drivable road segmentation, and geometric distance/TTC estimation for constrained edge hardware.
+    </p>
+    <div class="tag-row">
+      <span class="tag tag-accent">Company Work (High-Level Only)</span>
+      <span class="tag">YOLO11n</span>
+      <span class="tag">ByteTrack</span>
+      <span class="tag">SegFormer-B0</span>
+      <span class="tag">PIDNet-S</span>
+      <span class="tag">Depth Anything V2 (Evaluated)</span>
+      <span class="tag">Target: Raspberry Pi 4 (4 GB)</span>
+    </div>
+
+    <section class="project-section">
+      <h2>1. Problem</h2>
+      <p>
+        A bus surround-perception ADAS pipeline must detect surrounding vehicles, maintain persistent track IDs over time, isolate the drivable road region (even where lane markings are faded or absent), and estimate approximate distance, relative velocity/acceleration, and Time-to-Collision (TTC). The intended edge target is a 4 GB Raspberry Pi 4, placing strict compute and memory limits on model selection.
+      </p>
+    </section>
+
+    <section class="project-section">
+      <h2>2. Approach</h2>
+      <p>Designed a modular vision architecture separating perception, fusion, and visualization (proprietary implementation details omitted):</p>
+      <ul class="list-clean">
+        <li><strong>Vehicle detection &amp; tracking:</strong> Paired <code>YOLO11n</code> detection with <code>ByteTrack</code> persistent tracking (with lightweight IoU-matching fallback strategies explored for speed).</li>
+        <li><strong>Drivable road segmentation:</strong> Used semantic road segmentation rather than lane-line detection to handle missing or irregular markings—evaluating <code>PIDNet-S</code> in an earlier design state and <code>SegFormer-B0</code> fine-tuned on Cityscapes in the modular architecture.</li>
+        <li><strong>Depth vs. road-plane geometry trade-off:</strong> Investigated <code>Depth Anything V2 Metric Outdoor Large</code> for monocular depth, found it too expensive for per-frame execution on Raspberry Pi 4, and pivoted to pinhole-camera road-plane geometry using bounding-box bottom-center points anchored to the road mask.</li>
+        <li><strong>Motion &amp; TTC fusion:</strong> Tracked per-vehicle distance history to compute relative speed, relative acceleration, and TTC (prototype warning logic triggered at <code>TTC &lt; 3 s</code>), alongside configurable detection cadence, mask reuse/caching, and a YOLO-checkpoint benchmark script.</li>
+      </ul>
+    </section>
+
+    <section class="project-section">
+      <h2>3. My Role</h2>
+      <p>
+        I worked strictly on <strong>vision model development</strong>—object detection, road segmentation, and multi-object tracking pipeline integration, geometric distance/motion fusion prototyping, and accuracy–speed profiling on laptop hardware (not on edge-hardware deployment).
+      </p>
+    </section>
+
+    <section class="project-section">
+      <h2>4. Results</h2>
+      <div class="table-wrap" role="region" aria-label="ADAS prototype measurements table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Measurement / Configuration</th>
+              <th>Observed Value</th>
+              <th>Hardware / Evaluation Context</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fast detection mode</td>
+              <td class="num">~26 FPS</td>
+              <td>Laptop hardware prototype</td>
+            </tr>
+            <tr>
+              <td>Integrated detection + tracking + segmentation</td>
+              <td class="num">~8 FPS</td>
+              <td>Laptop hardware prototype (target output: 25–30 FPS)</td>
+            </tr>
+            <tr>
+              <td>Geometric pinhole distance (vehicles ahead)</td>
+              <td class="num">~25 m</td>
+              <td>Qualitative prototype observation (not formal ground-truth error)</td>
+            </tr>
+            <tr>
+              <td>Geometric pinhole distance (approaching vehicles)</td>
+              <td class="num">~15 m</td>
+              <td>Qualitative prototype observation (not formal ground-truth error)</td>
+            </tr>
+            <tr>
+              <td>Prototype collision-warning threshold</td>
+              <td class="num">TTC &lt; 3 s</td>
+              <td>Prototype visualization/alert logic (not safety-certified)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>5. Limitations &amp; Failed Attempts</h2>
+      <ul class="list-clean">
+        <li><strong>Monocular depth compute bottleneck:</strong> <code>Depth Anything V2 Metric Outdoor Large</code> was too slow and memory-heavy for the intended Raspberry Pi 4 (4 GB) target, forcing a pivot away from per-frame learned depth.</li>
+        <li><strong>Throughput gap:</strong> Full detection–tracking–segmentation ran at <code>~8 FPS</code> on laptop hardware, short of the <code>25–30 FPS</code> real-time target.</li>
+        <li><strong>Geometric calibration sensitivity:</strong> Pinhole distance accuracy depends heavily on camera height, pitch, FOV, road slope, bounding-box jitter, and bottom-center contact points; known-distance error bounds were not formally measured.</li>
+        <li><strong>Tracking &amp; edge gaps:</strong> Tracking remains vulnerable to occlusion, missed detections, close crossings, and rapid motion. Edge benchmarks (Raspberry Pi 4 CPU, RAM, thermal throttling, end-to-end FPS) and segmentation-state reconciliation (<code>PIDNet-S</code> vs. <code>SegFormer-B0</code>) were outside the completed measurement scope.</li>
+      </ul>
+    </section>
+
+    <section class="project-section">
+      <h2>6. What I Would Do Next</h2>
+      <ol class="list-clean">
+        <li>Measure real-world distance error against laser/tape-measured vehicle ground truth and add 5×5 patch/neighborhood filtering plus stale-track cleanup.</li>
+        <li>Benchmark periodic YOLO inference + mask-reuse intervals separately for model FPS vs. display FPS to quantify tracking drift.</li>
+        <li>Export and profile <code>YOLO11n</code> + <code>PIDNet-S</code> / <code>SegFormer-B0</code> on Raspberry Pi 4 (CPU, RAM, thermals) to verify whether the 25–30 FPS target is achievable.</li>
+      </ol>
+    </section>
+
+    <section class="project-section">
+      <h2>7. Images &amp; Demo Media</h2>
+      <figure class="media-figure">
+        <img src="../assets/media/placeholders/adas-pipeline.svg" alt="High-level vision architecture placeholder for the Advanced Driver Assistance System showing YOLO11n, ByteTrack, SegFormer-B0, and pinhole distance and TTC fusion." width="920" height="350">
+        <figcaption>Architecture diagram placeholder. No proprietary company code, datasets, or internal visuals are published.</figcaption>
+      </figure>
+    </section>
+
+    <nav class="pager" aria-label="Project navigation">
+      <a class="btn" href="uav-restoration.html">← Previous: UAV Restoration</a>
+      <a class="btn btn-primary" href="astrokriya.html">Next: AstroKriya (SIH26174) →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer" style="margin-top: 3rem;">
+    <div class="container footer-inner">
+      <span class="muted small">Suhaas Karnam · Project 02</span>
+      <a class="small" href="mailto:karnamsuhaas@gmail.com">karnamsuhaas@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

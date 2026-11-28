@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suhaas Karnam — Computer Vision &amp; Deep Learning Portfolio</title>
+  <meta name="description" content="Computer vision and deep learning internship portfolio of Suhaas Karnam: UAV image restoration, edge ADAS vision pipelines, and procedure-aware activity recognition.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("cv-portfolio-theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Suhaas Karnam</a>
+      <div class="nav-controls">
+        <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+          <a href="#projects">Projects</a>
+          <a href="#resume">Resume</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-pressed="false">Dark mode</button>
+        <button type="button" id="nav-toggle" class="btn-icon nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Computer Vision &amp; Deep Learning Portfolio</p>
+        <h1>Suhaas Karnam</h1>
+        <p class="lead">
+          B.Tech Computer Science &amp; Engineering (AI &amp; ML) undergraduate at VNRVJIET (2024–2028, CGPA 8.9/10) building real-time computer vision, image restoration, and temporal video-understanding pipelines. Seeking CV/DL research and engineering internships.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore CV Projects</a>
+          <a class="btn" href="https://github.com/karnam-ui" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/suhaas-karnam-b8473331a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn" href="mailto:karnamsuhaas@gmail.com">Email</a>
+        </div>
+        <div class="hero-meta">
+          <span>Hyderabad, India</span>
+          <span>Focus: Detection · Tracking · Segmentation · Image Restoration · Temporal Action Modeling</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">2-Minute Project Summaries</p>
+          <h2>Core Computer Vision Projects</h2>
+          <p class="muted">Each project includes exact dataset splits, measured numbers, honest failure modes, and next steps. Open any project for full experiment tables.</p>
+        </div>
+
+        <div class="project-stack">
+          <!-- Project 1 -->
+          <article class="card" aria-labelledby="p1-title">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Project 01 · IIT Hyderabad Centre of Excellence</p>
+                <h3 id="p1-title">All-Weather Aerial Image Enhancement &amp; Object Detection</h3>
+              </div>
+              <span class="tag tag-accent">Aug 2026 – Sep 2026</span>
+            </div>
+
+            <div class="tag-row" aria-label="Technologies used">
+              <span class="tag">PyTorch</span>
+              <span class="tag">MixDehazeNet-S</span>
+              <span class="tag">YOLO11s / YOLO11n</span>
+              <span class="tag">GT-RAIN / Rain100H</span>
+              <span class="tag">VisDrone / UAVDT</span>
+              <span class="tag">CUDA AMP</span>
+            </div>
+
+            <div class="quick-grid">
+              <div class="quick-item">
+                <h4>Problem</h4>
+                <p>Weather degradations (rain, haze, fog) obscure aerial RGB imagery and degrade downstream UAV small-object detection under edge compute targets (Jetson AGX Orin 64 GB planned; RTX 4080 16 GB dev).</p>
+              </div>
+              <div class="quick-item">
+                <h4>Approach &amp; My Role</h4>
+                <p>Built the image enhancement and object detection pipeline: prepared and labeled datasets (30k synthetic UAV + GT-RAIN), trained/fine-tuned <code>MixDehazeNet-S</code> (3.16M params) with scene-aware pairing and CUDA AMP, debugged evaluations, and integrated <code>YOLO11s</code>.</p>
+              </div>
+            </div>
+
+            <div class="metric-strip" aria-label="Headline metrics">
+              <div class="metric-box">
+                <span class="metric-value">22.31 dB / 0.6518</span>
+                <span class="metric-label">PSNR / SSIM on held-out GT-RAIN test (2,100 pairs; +2.21 dB over combined-rain ckpt)</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-value">27.33 dB / 0.8429</span>
+                <span class="metric-label">Combined-rain MixDehazeNet-S on Rain100H (100 images)</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-value">92.4% mAP@50</span>
+                <span class="metric-label">YOLO11s on UAVDT (15,375 val images; ~0.7 ms RTX 4080)</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-value">37.7% mAP@50</span>
+                <span class="metric-label">YOLO11s baseline on VisDrone (21.9% mAP@50-95)</span>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>Limitations &amp; Negative Results</strong>
+              Controlled raw-vs-enhanced detection mAP gain is not yet established; contrast loss appeared on some foggy frames. Extending Rain100H to 200 epochs slightly lowered average PSNR (23.93 → 23.64 dB), GT-RAIN fine-tuning showed a train/val gap (train L1 ~0.06 vs. val ~0.137), and an interrupted cross-dataset run requires tensor-range/pairing audit.
+            </div>
+
+            <figure class="media-figure">
+              <img src="assets/media/placeholders/uav-pipeline.svg" alt="Architecture diagram for the All-Weather Aerial Image Enhancement and Object Detection pipeline showing MixDehazeNet-S feeding enhanced RGB frames into YOLO11s, with a placeholder for raw versus enhanced visual comparisons." width="920" height="340">
+              <figcaption>Pipeline overview and comparison placeholder (private repository; code link omitted).</figcaption>
+            </figure>
+
+            <div class="card-actions">
+              <a class="btn btn-primary" href="projects/uav-restoration.html">Read full case study &amp; tables</a>
+              <span class="muted small">Private CoE repository</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card" aria-labelledby="p2-title">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Project 02 · Quantum Oxigeno GenAI Pvt. Ltd. (Jun 2026 – Aug 2026)</p>
+                <h3 id="p2-title">Advanced Driver Assistance System — Edge Device</h3>
+              </div>
+              <span class="tag tag-accent">Jun 2026 – Aug 2026</span>
+            </div>
+
+            <div class="tag-row" aria-label="Technologies used">
+              <span class="tag">YOLO11n</span>
+              <span class="tag">ByteTrack</span>
+              <span class="tag">SegFormer-B0 (Cityscapes)</span>
+              <span class="tag">PIDNet-S</span>
+              <span class="tag">Pinhole Road Geometry</span>
+              <span class="tag">OpenCV</span>
+            </div>
+
+            <div class="quick-grid">
+              <div class="quick-item">
+                <h4>Problem</h4>
+                <p>Real-time surrounding-road perception around a bus—detecting and tracking vehicles, segmenting the drivable road, and estimating distance, relative speed, and Time-to-Collision (TTC)—within a 4 GB Raspberry Pi 4 edge budget.</p>
+              </div>
+              <div class="quick-item">
+                <h4>Approach &amp; My Role</h4>
+                <p>Scoped to vision model development (OD, segmentation, and tracking; excluding edge deployment): combined <code>YOLO11n</code> + <code>ByteTrack</code> with <code>SegFormer-B0</code> road masks and road-plane pinhole distance/TTC estimation after ruling out heavy monocular depth.</p>
+              </div>
+            </div>
+
+            <div class="metric-strip" aria-label="Headline prototype metrics">
+              <div class="metric-box">
+                <span class="metric-value">~26 FPS</span>
+                <span class="metric-label">Fast detection mode on laptop hardware</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-value">~8 FPS</span>
+                <span class="metric-label">Full detection–tracking–segmentation prototype (target: 25–30 FPS)</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-value">~25 m / ~15 m</span>
+                <span class="metric-label">Qualitative prototype pinhole distance (ahead / approaching)</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-value">TTC &lt; 3 s</span>
+                <span class="metric-label">Prototype collision-warning threshold logic</span>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>Limitations &amp; Trade-Offs</strong>
+              <code>Depth Anything V2 Metric Outdoor Large</code> proved too compute-heavy for a 4 GB Raspberry Pi 4. Full-pipeline throughput (~8 FPS) remains below the 25–30 FPS target, pinhole distance is sensitive to camera pitch/calibration/box jitter (formal ground-truth error not measured), and Raspberry Pi 4 hardware benchmarks were not run.
+            </div>
+
+            <figure class="media-figure">
+              <img src="assets/media/placeholders/adas-pipeline.svg" alt="High-level vision architecture diagram for the Advanced Driver Assistance System showing YOLO11n vehicle detection, ByteTrack tracking, SegFormer-B0 road segmentation, and pinhole road-plane distance and TTC fusion." width="920" height="350">
+              <figcaption>High-level vision architecture placeholder (proprietary company code and footage omitted).</figcaption>
+            </figure>
+
+            <div class="card-actions">
+              <a class="btn btn-primary" href="projects/adas-edge.html">Read full case study &amp; trade-offs</a>
+              <span class="muted small">High-level internship summary (no proprietary code)</span>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="card" aria-labelledby="p3-title">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Project 03 · Smart India Hackathon 2026 (SIH26174)</p>
+                <h3 id="p3-title">AstroKriya: Procedure-Aware Human Activity Recognition</h3>
+              </div>
+              <span class="tag tag-accent">Internal Selection · Proposal Submitted</span>
+            </div>
+
+            <div class="tag-row" aria-label="Technologies used">
+              <span class="tag">YOLO11n</span>
+              <span class="tag">MediaPipe 0.10</span>
+              <span class="tag">ByteTrack</span>
+              <span class="tag">HSV Prop Tracking</span>
+              <span class="tag">BiGRU + Attention</span>
+              <span class="tag">VideoMAE / X3D / MoViNet</span>
+              <span class="tag">SOP FSM</span>
+            </div>
+
+            <div class="quick-grid">
+              <div class="quick-item">
+                <h4>Problem</h4>
+                <p>Conventional HAR labels an action (e.g., <code>DISPENSE</code>) without knowing whether the right tool or target was used. Dispensing into Tube B instead of Tube A is a valid motion but a procedural error.</p>
+              </div>
+              <div class="quick-item">
+                <h4>Approach &amp; My Role</h4>
+                <p>Owned pipeline development, model benchmarking, and dataset curation: built multi-stream perception + 52-dim spatial-temporal interaction features, benchmarked <code>VideoMAE</code>/<code>X3D-S</code>/<code>MoViNet-A1</code>/<code>YOLO</code> variants, and proposed a 150K-param <code>BiGRU + Attention</code> + deterministic SOP FSM.</p>
+              </div>
+            </div>
+
+            <div class="metric-strip" aria-label="Evaluated baseline metrics">
+              <div class="metric-box">
+                <span class="metric-value">73.47% Top-1</span>
+                <span class="metric-label">Exploratory VideoMAE (196 clips, 7 classes; 33.55% Macro-F1; 16.63 ms)</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-value">61.58% Recall</span>
+                <span class="metric-label">YOLO11n @ 960px conf 0.3 on 948-frame test video (17.9 FPS)</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-value">34.7 FPS</span>
+                <span class="metric-label">YOLO26n @ 640px conf 0.5 (51.04% recall, 77 false-absent frames)</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-value">~150K Params</span>
+                <span class="metric-label">Proposed 2-layer BiGRU + Attention (8 action classes, conf ≥ 0.45)</span>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>Limitations &amp; Negative Results</strong>
+              <code>VideoMAE</code> (30.27% balanced acc), <code>X3D-S</code> (overfit, predicted <code>OTHER</code> live), and <code>MoViNet-A1</code> (14.2% balanced acc, 0.56 FPS) suffered severe class-imbalance issues; <code>X3D</code> and <code>MoViNet</code> were dropped. Held-out per-class <code>BiGRU</code> metrics on custom recordings are not yet benchmarked, and this ground-analogue prototype is not microgravity/ISS validated.
+            </div>
+
+            <figure class="media-figure">
+              <img src="assets/media/placeholders/astrokriya-pipeline.svg" alt="AstroKriya architecture diagram showing fixed-camera multi-stream vision, 52-dim spatial-temporal interaction features, BiGRU with attention, deterministic JSON/YAML SOP finite-state machine, and local voice/log outputs." width="920" height="350">
+              <figcaption>System architecture diagram and demo video link below (the person appearing in the demo video is a teammate).</figcaption>
+            </figure>
+
+            <div class="card-actions">
+              <a class="btn btn-primary" href="projects/astrokriya.html">Read full case study &amp; benchmarks</a>
+              <a class="btn" href="https://youtu.be/Q1YCsA8F2n8?si=I4W18Bt-tsTFedjI" target="_blank" rel="noopener noreferrer">Watch ground-analogue demo (YouTube · teammate)</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="resume" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Background &amp; Credentials</p>
+          <h2>Resume Summary</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Education</h3>
+            <p><strong>VNR Vignana Jyothi Institute of Engineering &amp; Technology (VNRVJIET)</strong>, Hyderabad</p>
+            <p class="muted">B.Tech in Computer Science &amp; Engineering (AI &amp; ML) · 2024 – 2028 · <strong>CGPA: 8.9 / 10</strong></p>
+            <ul class="list-clean small">
+              <li><strong>Coursework:</strong> Image Processing, Machine Learning, Artificial Intelligence, Statistical Methods, Data Structures, Design &amp; Analysis of Algorithms.</li>
+              <li><strong>Self-study (Coursera):</strong> Machine Learning &amp; Deep Learning Specializations (Stanford).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Experience</h3>
+            <ul class="list-clean">
+              <li>
+                <strong>UAV Image Restoration Research</strong> · IIT Hyderabad Centre of Excellence Project <em>(Aug 2026 – Sep 2026)</em><br>
+                <span class="muted small">Dataset preparation, MixDehazeNet restoration on 30k synthetic UAV + GT-RAIN (22.31 dB / 0.6518 on 2,100 test pairs), and YOLO downstream integration.</span>
+              </li>
+              <li>
+                <strong>Computer Vision Intern</strong> · Quantum Oxigeno GenAI Pvt. Ltd., Hyderabad <em>(Jun 2026 – Aug 2026)</em><br>
+                <span class="muted small">Built road-perception vision pipeline (YOLO, ByteTrack, SegFormer-B0; ~26 FPS fast vs. ~8 FPS full) and driver-monitoring prototypes (OpenCV, YOLO11n, MediaPipe) with GPS telemetry.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top: 1.25rem;">
+          <div class="card">
+            <h3>Additional Engineering Projects</h3>
+            <ul class="list-clean">
+              <li>
+                <strong>SpeakFlow: AI Conversational English Coach</strong> —
+                <a href="https://github.com/karnam-ui/speakflow" target="_blank" rel="noopener noreferrer">github.com/karnam-ui/speakflow</a><br>
+                <span class="muted small">Local voice-coaching pipeline (Silero VAD, Faster-Whisper, Ollama, Piper TTS) over FastAPI + WebSockets with React dashboard, two-stage LLM evaluation, and deterministic PyTest suite.</span>
+              </li>
+              <li>
+                <strong>RAGSS: Research Paper Evidence Retrieval</strong> —
+                <a href="https://github.com/karnam-ui/ragss-research-rag" target="_blank" rel="noopener noreferrer">github.com/karnam-ui/ragss-research-rag</a><br>
+                <span class="muted small">Hybrid BM25 + dense retrieval, RRF, cross-encoder reranking, parent-page expansion, and out-of-corpus abstention. 12-query sanity set: Recall@1 0.889, Recall@3/5 1.00; 34 offline regression tests.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Technical Skills &amp; Achievements</h3>
+            <ul class="list-clean small">
+              <li><strong>Languages:</strong> Python (advanced; NumPy, Pandas, scikit-learn), SQL</li>
+              <li><strong>Deep Learning &amp; CV:</strong> PyTorch, OpenCV, YOLO11n, ByteTrack, MediaPipe, SegFormer-B0; detection, tracking, segmentation, image restoration</li>
+              <li><strong>GenAI &amp; Retrieval:</strong> Ollama LLMs, LoRA/QLoRA, LangChain, ChromaDB, BGE embeddings, BM25</li>
+              <li><strong>Tools:</strong> Git, GitHub, Linux, Docker, PyTest, Jupyter, FastAPI</li>
+              <li><strong>Achievements:</strong> First Place, HackIndia TechSurge 2026; Winner, Build &amp; Break ’25; 500+ DSA problems (LeetCode max rating 1711).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="card">
+          <p class="eyebrow">Get in Touch</p>
+          <h2>Contact</h2>
+          <p class="muted">Open to Computer Vision, Deep Learning, and ML Engineering internship opportunities.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:karnamsuhaas@gmail.com">karnamsuhaas@gmail.com</a>
+            <button type="button" id="copy-email" class="btn" data-email="karnamsuhaas@gmail.com">Copy email</button>
+            <a class="btn" href="https://github.com/karnam-ui" target="_blank" rel="noopener noreferrer">github.com/karnam-ui</a>
+            <a class="btn" href="https://www.linkedin.com/in/suhaas-karnam-b8473331a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+          <p id="copy-status" class="status-msg" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="muted small">Suhaas Karnam · Computer Vision &amp; Deep Learning Portfolio</span>
+      <span class="muted small">Plain HTML/CSS/JS · Zero build step · Deployed on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

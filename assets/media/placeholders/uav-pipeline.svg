@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-labelledby="uav-title uav-desc">
+  <title id="uav-title">All-Weather Aerial Image Enhancement and Object Detection Pipeline</title>
+  <desc id="uav-desc">Architecture diagram showing degraded aerial RGB input passing through MixDehazeNet-S restoration (3.16M parameters) to produce enhanced RGB output, followed by YOLO11s object detection into classes, confidence scores, and bounding boxes.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="920" height="340" rx="14" fill="#0f172a"/>
+  <rect x="16" y="16" width="888" height="308" rx="10" fill="#111c33" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="36" y="48" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">PROJECT 01 · ARCHITECTURE &amp; VISUAL PLACEHOLDER (PRIVATE REPO)</text>
+
+  <!-- Node 1: Degraded RGB -->
+  <rect x="36" y="78" width="175" height="120" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="123" y="106" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Degraded UAV RGB</text>
+  <text x="123" y="130" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">Rain / Haze / Fog</text>
+  <text x="123" y="152" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">BGR → RGB → [-1, 1]</text>
+  <text x="123" y="172" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Pad to mult. of 4</text>
+
+  <line x1="211" y1="138" x2="249" y2="138" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Node 2: MixDehazeNet-S -->
+  <rect x="255" y="78" width="195" height="120" rx="8" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="352" y="106" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">MixDehazeNet-S</text>
+  <text x="352" y="130" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="12">3,164,944 params</text>
+  <text x="352" y="152" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">Rain100H / Combined /</text>
+  <text x="352" y="170" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">GT-RAIN fine-tuned</text>
+
+  <line x1="450" y1="138" x2="488" y2="138" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Node 3: Enhanced RGB -->
+  <rect x="494" y="78" width="165" height="120" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="576" y="106" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">Enhanced RGB</text>
+  <text x="576" y="130" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="12">Clamp [-1, 1] → [0, 1]</text>
+  <text x="576" y="152" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="11">GT-RAIN 22.31 dB</text>
+  <text x="576" y="170" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="11">SSIM 0.6518 (2.1k)</text>
+
+  <line x1="659" y1="138" x2="697" y2="138" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Node 4: YOLO11s -->
+  <rect x="703" y="78" width="181" height="120" rx="8" fill="#0d2e26" stroke="#34d399" stroke-width="1.5"/>
+  <text x="793" y="106" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">YOLO11s Detector</text>
+  <text x="793" y="130" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="12">UAVDT: 92.4% mAP50</text>
+  <text x="793" y="150" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="12">VisDrone: 37.7% mAP50</text>
+  <text x="793" y="172" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="11">Boxes · Classes · Conf</text>
+
+  <!-- Bottom comparison & caveat strip -->
+  <rect x="36" y="222" width="848" height="82" rx="8" fill="#0b1220" stroke="#334155" stroke-dasharray="5 4" stroke-width="1.2"/>
+  <text x="56" y="250" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="12" font-weight="600">VISUAL COMPARISON PLACEHOLDER · RAW VS. ENHANCED EVALUATION</text>
+  <text x="56" y="274" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="13">Dev: RTX 4080 16 GB · Target: Jetson AGX Orin 64 GB (TensorRT pending).</text>
+  <text x="56" y="294" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="12">Note: Controlled raw-vs-enhanced mAP benchmark is not yet established; preliminary demo observed 0.07 → 0.23 detections/img.</text>
+</svg>

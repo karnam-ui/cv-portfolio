@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="920" height="350" role="img" aria-labelledby="astro-title astro-desc">
+  <title id="astro-title">AstroKriya Procedure-Aware Human Activity Recognition Architecture</title>
+  <desc id="astro-desc">Pipeline showing fixed camera input into multi-stream perception (YOLO11n, MediaPipe, HSV, ByteTrack), spatial-temporal interaction features, BiGRU with attention and temporal confirmation, deterministic JSON/YAML SOP finite-state machine, and local voice guidance and event logging.</desc>
+  <defs>
+    <marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="920" height="350" rx="14" fill="#0f172a"/>
+  <rect x="16" y="16" width="888" height="318" rx="10" fill="#111c33" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="36" y="48" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.2">PROJECT 03 · ASTROKRIYA (SIH26174) — ACTION RECOGNITION ≠ PROCEDURE VALIDATION</text>
+
+  <!-- Step 1: Perception -->
+  <rect x="36" y="76" width="190" height="145" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="131" y="102" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">1. Multi-Stream Vision</text>
+  <text x="131" y="126" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11.5">YOLO11n (960: 61.58% rec.)</text>
+  <text x="131" y="146" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">MediaPipe 0.10 Hands/Pose</text>
+  <text x="131" y="166" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">HSV Color-Coded Props</text>
+  <text x="131" y="186" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">ByteTrack Persistent IDs</text>
+  <text x="131" y="206" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">"What is visible?"</text>
+
+  <line x1="226" y1="148" x2="254" y2="148" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow3)"/>
+
+  <!-- Step 2: Spatial-Temporal + BiGRU -->
+  <rect x="260" y="76" width="215" height="145" rx="8" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="367" y="102" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">2. Interaction + BiGRU</text>
+  <text x="367" y="126" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">52-dim Hand-Object Features</text>
+  <text x="367" y="146" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11.5">2-layer BiGRU + Attn (~150K)</text>
+  <text x="367" y="166" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">8 Classes · Gate conf ≥ 0.45</text>
+  <text x="367" y="186" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Temporal Confirmation</text>
+  <text x="367" y="206" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">"What action over time?"</text>
+
+  <line x1="475" y1="148" x2="503" y2="148" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow3)"/>
+
+  <!-- Step 3: Procedure FSM -->
+  <rect x="509" y="76" width="195" height="145" rx="8" fill="#0d2e26" stroke="#34d399" stroke-width="1.5"/>
+  <text x="606" y="102" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">3. Deterministic FSM</text>
+  <text x="606" y="126" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="11.5">SOP Config (JSON/YAML)</text>
+  <text x="606" y="146" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Action + Object + Target</text>
+  <text x="606" y="166" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">WRONG_OBJECT / TARGET</text>
+  <text x="606" y="186" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">OUT_OF_ORDER / RECOVERY</text>
+  <text x="606" y="206" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">"Correct SOP step?"</text>
+
+  <line x1="704" y1="148" x2="732" y2="148" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow3)"/>
+
+  <!-- Step 4: Local Output -->
+  <rect x="738" y="76" width="146" height="145" rx="8" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="811" y="102" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">4. Local Output</text>
+  <text x="811" y="130" text-anchor="middle" fill="#c7d2fe" font-family="system-ui, sans-serif" font-size="12">Offline Voice TTS</text>
+  <text x="811" y="150" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">(Piper / pyttsx3)</text>
+  <text x="811" y="174" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">JSONL / SQLite Logs</text>
+  <text x="811" y="196" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">MJPEG + SSE UI</text>
+
+  <!-- Bottom note -->
+  <rect x="36" y="242" width="848" height="72" rx="8" fill="#0b1220" stroke="#334155" stroke-dasharray="5 4" stroke-width="1.2"/>
+  <text x="56" y="266" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="12" font-weight="600">GROUND-ANALOGUE BENCHTOP PROTOTYPE (NOT MICROGRAVITY / ISS VALIDATED)</text>
+  <text x="56" y="287" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12.5">Exploratory baselines: VideoMAE 73.47% Top-1 / 33.55% Macro-F1 (196 clips, 7 classes); X3D-S &amp; MoViNet-A1 evaluated and dropped.</text>
+  <text x="56" y="305" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Held-out per-class BiGRU metrics on custom recordings not yet benchmarked; payload-relative 3D/HMR is an architectural path.</text>
+</svg>

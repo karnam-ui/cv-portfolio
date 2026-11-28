@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstroKriya: Procedure-Aware Human Activity Recognition — Suhaas Karnam</title>
+  <meta name="description" content="Case study: AstroKriya (SIH26174) procedure-aware activity recognition combining YOLO11n, MediaPipe, ByteTrack, BiGRU + Attention, and a deterministic SOP FSM.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("cv-portfolio-theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">Suhaas Karnam</a>
+      <div class="nav-controls">
+        <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#resume">Resume</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-pressed="false">Dark mode</button>
+        <button type="button" id="nav-toggle" class="btn-icon nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html#projects">Projects</a>
+      <span aria-hidden="true">/</span>
+      <span>AstroKriya (SIH26174)</span>
+    </nav>
+
+    <p class="eyebrow">Project 03 · Smart India Hackathon 2026 (SIH26174)</p>
+    <h1>AstroKriya: Procedure-Aware Human Activity Recognition</h1>
+    <p class="lead">
+      Offline-first vision and temporal-modeling assistant for monitoring benchtop experiment procedures—separating what is visible, what action is happening over time, and whether that action/object/target matches the expected Standard Operating Procedure (SOP).
+    </p>
+    <div class="tag-row">
+      <span class="tag tag-accent">Internal Selection · Proposal Submitted</span>
+      <span class="tag">YOLO11n</span>
+      <span class="tag">MediaPipe 0.10</span>
+      <span class="tag">ByteTrack</span>
+      <span class="tag">BiGRU + Attention (~150K)</span>
+      <span class="tag">VideoMAE / X3D-S / MoViNet-A1</span>
+      <span class="tag">Deterministic SOP FSM</span>
+    </div>
+
+    <section class="project-section">
+      <h2>1. Problem</h2>
+      <p>
+        Standard Human Activity Recognition (HAR) models output isolated action labels such as <code>PICK</code>, <code>HOLD</code>, or <code>DISPENSE</code>, which cannot verify procedural correctness. In a fluid-transfer workflow, dispensing a sample into Tube B is a recognizable dispense motion—yet still wrong if the SOP expects Tube A. Recognizing an action is not the same as validating a procedure.
+      </p>
+    </section>
+
+    <section class="project-section">
+      <h2>2. Approach</h2>
+      <p>Decoupled the system into three explicit reasoning layers:</p>
+      <ul class="list-clean">
+        <li><strong>Multi-stream perception &amp; tracking:</strong> <code>YOLO11n</code> for object/person detection, <code>MediaPipe 0.10</code> for hand/pose landmarks, <code>HSV</code> thresholding for color-coded props inside transparent containers, and <code>ByteTrack</code> for persistent object IDs.</li>
+        <li><strong>Spatial-temporal interaction features:</strong> Computes Euclidean and object-scale-normalized hand–object distance, bounding-region proximity, approach/retreat trends, hand/object displacement, motion correlation, and multi-frame persistence (52-dim per-frame vectors).</li>
+        <li><strong>Temporal action modeling:</strong> After benchmarking heavy/end-to-end video classifiers (<code>VideoMAE</code>, <code>X3D-S</code>, <code>MoViNet-A1</code>), designed a compact 2-layer <code>BiGRU + Attention</code> model (hidden size 64, <code>~150K</code> params, 8 classes: <code>PICK, PUT, INSERT, TURN, PULL, HIT, CUT, HOLD</code>, confidence gate <code>0.45</code>) paired with temporal confirmation.</li>
+        <li><strong>Deterministic procedure FSM &amp; local feedback:</strong> Compares confirmed <code>Action + Object + Target</code> tuples against a configurable <code>JSON/YAML</code> SOP state machine (<code>WAITING</code>, <code>IN_PROGRESS</code>, <code>ERROR</code>, <code>RECOVERING</code>, <code>COMPLETED</code>) to flag <code>WRONG_OBJECT</code>, <code>WRONG_TARGET</code>, or <code>OUT_OF_ORDER</code> deviations, triggering local voice alerts (<code>Piper TTS</code> / <code>pyttsx3</code>) and <code>JSONL/SQLite</code> logs.</li>
+      </ul>
+    </section>
+
+    <section class="project-section">
+      <h2>3. My Role</h2>
+      <p>
+        I led <strong>pipeline development, model comparisons/benchmarking, and dataset curation</strong>—building the multi-stream vision and spatial-temporal feature pipeline, running controlled comparisons across <code>VideoMAE</code>, <code>X3D-S</code>, <code>MoViNet-A1</code>, and <code>YOLO8/11/26</code> variants, curating public bootstrapping sources (<code>SSv2</code>, <code>EPIC-KITCHENS VISOR</code>, <code>MECCANO</code>, <code>UCF-101</code>) alongside ground-analogue fluid-transfer recordings, and designing the <code>BiGRU + FSM</code> architecture.
+      </p>
+    </section>
+
+    <section class="project-section">
+      <h2>4. Results</h2>
+      <h3>Temporal Action Model Comparisons (Exploratory Baselines — Not BiGRU Performance)</h3>
+      <div class="table-wrap" role="region" aria-label="Temporal action model comparison table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Model &amp; Setup</th>
+              <th>Dataset / Split</th>
+              <th>Top-1 / Top-k</th>
+              <th>Balanced Acc / Macro-F1</th>
+              <th>Latency / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>VideoMAE</code> (<code>videomae-small-finetuned-ssv2</code>, common-7 re-score)</td>
+              <td>200 MVBench/SSv2-derived clips (196 valid, 7 classes)</td>
+              <td class="num">73.47% Top-1<br>98.47% Top-5</td>
+              <td class="num">30.27% Bal. Acc<br>33.55% Macro-F1</td>
+              <td class="num">16.63 ms mean (p95 20.22 ms); Per-class F1: OTHER 0.8391, POUR 0.6667, HOLD 0.3529, INSERT 0.25, PUT 0.24, PICK 0, OPEN 0</td>
+            </tr>
+            <tr>
+              <td><code>VideoMAE</code> (initial 174-class eval)</td>
+              <td>189 usable clips / 200</td>
+              <td class="num">16.4% Top-1 (31/189)<br>33.3% Top-5 (63/189)</td>
+              <td class="num">—</td>
+              <td>97 GT classes; 156 confusion pairs</td>
+            </tr>
+            <tr>
+              <td><code>X3D</code> pretrained (common-7)</td>
+              <td>Common-7 clip eval</td>
+              <td class="num">10.5% Top-1<br>76.5% Top-5</td>
+              <td class="num">6.71% Bal. Acc<br>0.0552 Macro-F1</td>
+              <td class="num">0.4051 s/clip (~2.47 clips/s)</td>
+            </tr>
+            <tr>
+              <td><code>X3D-S</code> fine-tuned</td>
+              <td>125 usable clips (101 train / 24 val)</td>
+              <td class="num">66.67% best val<br>83.33% Top-3</td>
+              <td class="num">30.95% Bal. Acc<br>0.3188 Macro-F1</td>
+              <td class="num">0.2866 s/clip CPU (~3.49 clips/s); 0.5698 weighted F1 (dropped)</td>
+            </tr>
+            <tr>
+              <td><code>MoViNet-A1</code> fine-tuned (common-7)</td>
+              <td>Common-7 clip eval</td>
+              <td class="num">18.5% Top-1<br>61% Top-5</td>
+              <td class="num">14.2% Bal. Acc<br>0.098 Macro-F1</td>
+              <td class="num">1.8 s/clip (~0.56 FPS; dropped)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Object Detection Benchmark (948-Frame Scissors Test Video, Visible ~3–15 s)</h3>
+      <div class="table-wrap" role="region" aria-label="YOLO detection benchmark table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Detector / Image Size / Conf</th>
+              <th>Recall / Detection Rate</th>
+              <th>False-Absent Frames</th>
+              <th>Speed (FPS)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>YOLO11n</code>, 960, conf 0.3</td>
+              <td class="num">61.58% recall</td>
+              <td class="num">135</td>
+              <td class="num">17.9</td>
+            </tr>
+            <tr>
+              <td><code>YOLOv8</code>, 960, conf 0.3</td>
+              <td class="num">57.42% recall</td>
+              <td class="num">92</td>
+              <td class="num">16.8</td>
+            </tr>
+            <tr>
+              <td><code>YOLO26n</code>, 640, conf 0.5</td>
+              <td class="num">51.04% recall</td>
+              <td class="num">77</td>
+              <td class="num">34.7</td>
+            </tr>
+            <tr>
+              <td><code>YOLO11n</code>, 960, conf 0.5</td>
+              <td class="num">49.38% recall</td>
+              <td class="num">118</td>
+              <td class="num">17.5</td>
+            </tr>
+            <tr>
+              <td><code>YOLO26n</code>, 960, conf 0.3</td>
+              <td class="num">49.24% recall</td>
+              <td class="num">84</td>
+              <td class="num">17.7</td>
+            </tr>
+            <tr>
+              <td><code>YOLOv8n</code>, 640, conf 0.5</td>
+              <td class="num">41.03% raw (42.44% presence)</td>
+              <td class="num">83</td>
+              <td class="num">33.7</td>
+            </tr>
+            <tr>
+              <td><code>YOLO11n</code>, 640, conf 0.5</td>
+              <td class="num">34.81% recall</td>
+              <td class="num">101</td>
+              <td class="num">33.7</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>5. Limitations &amp; Failed Attempts</h2>
+      <ul class="list-clean">
+        <li><strong>Class imbalance &amp; dropped video backbones:</strong> On <code>VideoMAE</code> common-7, Top-1 accuracy (<code>73.47%</code>) masked poor minority-class recognition (<code>30.27%</code> balanced accuracy, <code>0.0</code> F1 on <code>PICK</code> and <code>OPEN</code>). <code>X3D-S</code> overfit when unfreezing the final block and defaulted to <code>OTHER</code> on live webcam input; <code>MoViNet-A1</code> ran at <code>0.56 FPS</code>. Both <code>X3D</code> and <code>MoViNet</code> were dropped.</li>
+        <li><strong>BiGRU &amp; end-to-end telemetry unmeasured:</strong> Held-out per-class <code>BiGRU</code> precision/recall/F1, false-alert rate, and missed-deviation rate on custom ground-analogue recordings have not yet been established as formal benchmarks (UI mockup values are omitted).</li>
+        <li><strong>HSV &amp; 2D geometry fragility:</strong> Color-coded prop masks are sensitive to lighting changes, shadows, and reflections in transparent containers; 2D hand–object distances suffer under landmark occlusion and viewpoint projection.</li>
+        <li><strong>Scope boundaries:</strong> Demonstrated on ground-analogue benchtop workflows inspired by documented ISS operations—not validated in microgravity or deployed aboard the ISS; payload-relative 3D/HMR (<code>GVHMR</code>, <code>4DHumans</code>, <code>WHAM</code>) is a planned integration path rather than implemented code.</li>
+      </ul>
+    </section>
+
+    <section class="project-section">
+      <h2>6. What I Would Do Next</h2>
+      <ol class="list-clean">
+        <li>Evaluate the trained <code>BiGRU + Attention</code> classifier on strictly session-split held-out ground-analogue recordings (per-class F1, confusion matrix, false-alert and missed-deviation rates across correct, wrong-target, out-of-order, and recovery runs).</li>
+        <li>Verify full offline execution with networking disabled and instrument true per-module latency (perception FPS, action-window rate, end-to-end latency, CPU/GPU/RAM).</li>
+        <li>Integrate payload-relative 3D Human Mesh Recovery (<code>GVHMR</code> / <code>4DHumans</code>) to decouple interaction reasoning from terrestrial floor-plane assumptions.</li>
+      </ol>
+    </section>
+
+    <section class="project-section">
+      <h2>7. Images &amp; Demo Media</h2>
+      <p>
+        <a class="btn btn-primary" href="https://youtu.be/Q1YCsA8F2n8?si=I4W18Bt-tsTFedjI" target="_blank" rel="noopener noreferrer">Watch Ground-Analogue Demo on YouTube</a>
+      </p>
+      <p class="muted small">Attribution note: the person demonstrating the workflow in the YouTube video is a teammate.</p>
+      <figure class="media-figure">
+        <img src="../assets/media/placeholders/astrokriya-pipeline.svg" alt="AstroKriya system architecture diagram showing multi-stream perception, spatial-temporal interaction features, BiGRU with attention, deterministic SOP FSM, and local feedback." width="920" height="350">
+        <figcaption>System architecture diagram and ground-analogue prototype scope summary.</figcaption>
+      </figure>
+    </section>
+
+    <nav class="pager" aria-label="Project navigation">
+      <a class="btn" href="adas-edge.html">← Previous: ADAS — Edge Device</a>
+      <a class="btn btn-primary" href="../index.html">Back to Portfolio →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer" style="margin-top: 3rem;">
+    <div class="container footer-inner">
+      <span class="muted small">Suhaas Karnam · Project 03</span>
+      <a class="small" href="mailto:karnamsuhaas@gmail.com">karnamsuhaas@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

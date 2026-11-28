@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All-Weather Aerial Image Enhancement &amp; Object Detection — Suhaas Karnam</title>
+  <meta name="description" content="Case study: MixDehazeNet-S aerial image restoration and YOLO11s UAV object detection (IIT Hyderabad Centre of Excellence project).">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("cv-portfolio-theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">Suhaas Karnam</a>
+      <div class="nav-controls">
+        <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#resume">Resume</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-pressed="false">Dark mode</button>
+        <button type="button" id="nav-toggle" class="btn-icon nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html#projects">Projects</a>
+      <span aria-hidden="true">/</span>
+      <span>UAV Image Enhancement &amp; Detection</span>
+    </nav>
+
+    <p class="eyebrow">Project 01 · IIT Hyderabad Centre of Excellence (Aug 2026 – Sep 2026)</p>
+    <h1>All-Weather Aerial Image Enhancement &amp; Object Detection</h1>
+    <p class="lead">
+      Two-stage modular pipeline combining <code>MixDehazeNet-S</code> rain/weather restoration with <code>YOLO11s</code> UAV object detection, evaluated separately across restoration and detection benchmarks.
+    </p>
+    <div class="tag-row">
+      <span class="tag tag-accent">Private CoE Repository</span>
+      <span class="tag">PyTorch</span>
+      <span class="tag">MixDehazeNet-S (3.16M)</span>
+      <span class="tag">YOLO11s / YOLO11n</span>
+      <span class="tag">CUDA AMP</span>
+      <span class="tag">RTX 4080 16 GB (Dev)</span>
+    </div>
+
+    <section class="project-section">
+      <h2>1. Problem</h2>
+      <p>
+        Adverse weather (rain streaks, haze, fog) degrades aerial RGB imagery and threatens downstream UAV object detection, where tiny objects, varying scales, and arbitrary orientations already challenge detectors. Because visually cleaner images do not automatically yield higher detection accuracy, restoration and detection must be evaluated independently before claiming a cascaded improvement.
+      </p>
+      <p class="muted small">Development ran on an RTX 4080 (16 GB), with NVIDIA Jetson AGX Orin (64 GB) targeted as the eventual edge deployment platform.</p>
+    </section>
+
+    <section class="project-section">
+      <h2>2. Approach</h2>
+      <p>Implemented a decoupled cascade: <code>Degraded RGB → MixDehazeNet-S → Enhanced RGB → YOLO11s → Classes + Confidence + Boxes</code>.</p>
+      <ul class="list-clean">
+        <li><strong>Restoration model:</strong> <code>MixDehazeNet_s()</code> (<code>3,164,944</code> parameters) converting BGR inputs to RGB normalized to <code>[-1, 1]</code>, padding internally to a multiple of 4, and clamping restored outputs back to <code>[0, 1]</code> / <code>uint8</code>.</li>
+        <li><strong>Datasets &amp; scene-aware pairing:</strong> Prepared and labeled a 30k-sample synthetic UAV dataset alongside <code>Rain100H</code> (457 train / 43 val pairs), <code>Rain100L</code>, <code>Rain13K</code>, <code>Rain1400</code>, and <code>GT-RAIN/SPA</code> (26,124 train / 1,793 val pairs). Built a pairing adapter supporting both 1-clean-to-many-rain scenes and frame-aligned sequence scenes (<code>C-000…299</code> / <code>R-000…299</code>).</li>
+        <li><strong>Training &amp; fine-tuning:</strong> Trained <code>Rain100H</code> baselines with Adam (<code>lr=2e-4</code>, <code>CosineAnnealingLR</code>, <code>L1 + 0.1 * ContrastLoss_res</code>, batch size 8, 256×256 patches) and fine-tuned from the combined-rain checkpoint onto <code>GT-RAIN</code> using CUDA AMP (30 epochs, <code>lr=2e-5</code>, L1 validation checkpointing).</li>
+        <li><strong>Detection baselines:</strong> Trained/evaluated <code>YOLO11s</code> on <code>VisDrone</code> and <code>UAVDT</code> (40 train / 10 val sequences; car, truck, bus) and investigated oriented-to-horizontal box (OBB-to-HBB) conversion.</li>
+      </ul>
+    </section>
+
+    <section class="project-section">
+      <h2>3. My Role</h2>
+      <p>
+        I built the image enhancement and object detection pipeline—handling dataset preparation and labeling, <code>MixDehazeNet</code> training and <code>GT-RAIN</code> pairing/AMP fine-tuning, evaluation range/loader debugging, <code>YOLO11s</code> baseline runs, and raw-vs-derained cascade prototyping.
+      </p>
+    </section>
+
+    <section class="project-section">
+      <h2>4. Results</h2>
+      <h3>Image Restoration (MixDehazeNet-S)</h3>
+      <div class="table-wrap" role="region" aria-label="Image restoration metrics table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Model / Checkpoint</th>
+              <th>Dataset &amp; Split</th>
+              <th>Pairs / Images</th>
+              <th>PSNR (dB)</th>
+              <th>SSIM</th>
+              <th>LPIPS (↓)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GT-RAIN fine-tuned (epoch 30)</td>
+              <td>GT-RAIN held-out test</td>
+              <td class="num">2,100</td>
+              <td class="num">22.3098</td>
+              <td class="num">0.6518</td>
+              <td class="num">0.278820</td>
+            </tr>
+            <tr>
+              <td>Original combined-rain ckpt</td>
+              <td>GT-RAIN held-out test</td>
+              <td class="num">2,100</td>
+              <td class="num">20.1047</td>
+              <td class="num">0.6304</td>
+              <td class="num">0.282380</td>
+            </tr>
+            <tr>
+              <td>Combined-rain ckpt</td>
+              <td>Rain100H (test summary)</td>
+              <td class="num">100</td>
+              <td class="num">27.3346</td>
+              <td class="num">0.8429</td>
+              <td class="num">0.182333</td>
+            </tr>
+            <tr>
+              <td>Rain100H baseline (best ep 96/100)</td>
+              <td>Rain100H</td>
+              <td class="num">100</td>
+              <td class="num">23.9327</td>
+              <td class="num">0.7187</td>
+              <td class="num">0.251125</td>
+            </tr>
+            <tr>
+              <td>Rain100H V2 (200 epochs)</td>
+              <td>Rain100H (best val 25.04)</td>
+              <td class="num">100</td>
+              <td class="num">23.6403</td>
+              <td class="num">0.7100</td>
+              <td class="num">0.259454</td>
+            </tr>
+            <tr>
+              <td>Combined-rain ckpt</td>
+              <td>Rain100L (internal val fold)</td>
+              <td class="num">10</td>
+              <td class="num">35.4010</td>
+              <td class="num">0.9650</td>
+              <td class="num">0.040253</td>
+            </tr>
+            <tr>
+              <td>Combined-rain ckpt</td>
+              <td>Rain13K (internal val fold)</td>
+              <td class="num">1,372</td>
+              <td class="num">30.6328</td>
+              <td class="num">0.8955</td>
+              <td class="num">0.093445</td>
+            </tr>
+            <tr>
+              <td>Combined-rain ckpt</td>
+              <td>Rain1400 (test summary)</td>
+              <td class="num">1,400</td>
+              <td class="num">30.1887</td>
+              <td class="num">0.9068</td>
+              <td class="num">0.068822</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>UAV Object Detection (YOLO11s) &amp; Preliminary Demo Observations</h3>
+      <div class="table-wrap" role="region" aria-label="Object detection metrics table" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Experiment</th>
+              <th>Dataset / Split</th>
+              <th>mAP@50</th>
+              <th>mAP@50–95</th>
+              <th>Other Recorded Metrics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>YOLO11s baseline</td>
+              <td>VisDrone</td>
+              <td class="num">37.7%</td>
+              <td class="num">21.9%</td>
+              <td>Dense small objects across varied aerial scenes</td>
+            </tr>
+            <tr>
+              <td>YOLO11s baseline</td>
+              <td>UAVDT (40,290 train / 15,375 val; car, truck, bus)</td>
+              <td class="num">92.4%</td>
+              <td class="num">73.9%</td>
+              <td class="num">Precision 92.5%, Recall 87.2%, ~0.7 ms (RTX 4080)</td>
+            </tr>
+            <tr>
+              <td>Preliminary raw-vs-derained demo (non-benchmark)</td>
+              <td>Qualitative demo frames</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td>Detections/img: 0.07 → 0.23; Mean conf: 0.3278 → 0.4107; Latency: 43.69 ms raw vs. 34.53 + 6.67 = 41.20 ms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>5. Limitations &amp; Failed Attempts</h2>
+      <ul class="list-clean">
+        <li><strong>Downstream detection gain unverified:</strong> No controlled raw-vs-enhanced mAP benchmark has been completed yet; preliminary detection-count/confidence shifts do not prove mAP improvement, and contrast loss was observed on some foggy frames.</li>
+        <li><strong>Longer training did not help:</strong> Extending Rain100H from 100 to 200 epochs (<code>Rain V2</code>) lowered average PSNR from <code>23.9327</code> to <code>23.6403</code> dB and SSIM from <code>0.7187</code> to <code>0.7100</code>.</li>
+        <li><strong>GT-RAIN train/val gap:</strong> Training L1 fell to <code>~0.06</code> while best validation L1 plateaued around <code>~0.137–0.141</code>.</li>
+        <li><strong>Suspect cross-dataset evaluation:</strong> An interrupted run of the GT-RAIN fine-tuned model (hitting CUDA <code>device not ready</code>) produced low numbers (Rain100H <code>11.6618 / 0.2574</code>, Rain100L <code>11.4638 / 0.3413</code>, Rain13K <code>12.8758 / 0.3689</code>, Rain1400 <code>12.6078 / 0.3820</code>). A 10-image Rain100H sanity check gave PSNR <code>19.0311</code> / SSIM <code>0.5036</code> and revealed raw model outputs reaching <code>[-0.9832, 1.1076]</code> before clipping.</li>
+        <li><strong>Invalid OBB-to-HBB attempt:</strong> An early OBB-to-HBB run scored <code>mAP@50 0.0138</code> / <code>mAP@50-95 0.00768</code> due to COCO-mismatched/untrained weights.</li>
+        <li><strong>Uncompleted roadmap items:</strong> <code>TensorRT</code> export, Jetson AGX Orin latency/power profiling, <code>ByteTrack</code>, <code>YOLO26</code>, and 640/960/1280 resolution sweeps remain planned.</li>
+      </ul>
+    </section>
+
+    <section class="project-section">
+      <h2>6. What I Would Do Next</h2>
+      <ol class="list-clean">
+        <li>Audit checkpoint loading, RGB/BGR ordering, tensor range clipping (<code>[-1, 1]</code> vs. <code>[0, 1]</code>), and LPIPS input normalization on a 10-image visual check before re-running cross-dataset evaluations.</li>
+        <li>Run a controlled raw-vs-enhanced mAP benchmark (identical YOLO weights, <code>imgsz</code>, confidence/NMS thresholds, and labels) on labeled adverse-weather UAV imagery.</li>
+        <li>Isolate single-variable loss ablations (L1 vs. L1+contrast vs. Charbonnier/FFT) and benchmark TensorRT inference on Jetson AGX Orin.</li>
+      </ol>
+    </section>
+
+    <section class="project-section">
+      <h2>7. Images &amp; Demo Media</h2>
+      <figure class="media-figure">
+        <img src="../assets/media/placeholders/uav-pipeline.svg" alt="Architecture diagram and visual comparison placeholder for the UAV image enhancement and YOLO11s detection pipeline." width="920" height="340">
+        <figcaption>Placeholder architecture and raw-vs-enhanced comparison layout. Source code is in a private IIT Hyderabad CoE repository.</figcaption>
+      </figure>
+    </section>
+
+    <nav class="pager" aria-label="Project navigation">
+      <a class="btn" href="../index.html">← Back to Portfolio</a>
+      <a class="btn btn-primary" href="adas-edge.html">Next: ADAS — Edge Device →</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer" style="margin-top: 3rem;">
+    <div class="container footer-inner">
+      <span class="muted small">Suhaas Karnam · Project 01</span>
+      <a class="small" href="mailto:karnamsuhaas@gmail.com">karnamsuhaas@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
